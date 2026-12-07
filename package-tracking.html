@@ -16,7 +16,7 @@
 <form id="lookup-form" class="search"><input id="tracking-number" autocomplete="off" placeholder="Example: TSB-AB12CD34EF" aria-label="Tracking number" required><button id="lookup-button" type="submit">Track package</button></form>
 <div id="status" role="status" aria-live="polite">Enter a tracking number to begin.</div>
 <div id="result" class="result" hidden></div>
-<section class="support-card" aria-label="Customer support"><h2>Need help with your shipment?</h2><p>Contact the TopSafeB support team by email.</p><a class="support-link" id="email-support" href="mailto:ebubemichael442@gmail.com?subject=TopSafeB%20Package%20Support"><span aria-hidden="true">✉</span> Email Support</a></section>
+<section class="support-card" aria-label="Customer support"><h2>Need help with your shipment?</h2><p>Message us on WhatsApp or contact the support team by email.</p><a class="support-link" id="whatsapp-support" href="https://wa.me/573000042237?text=Hello%20TopSafeB%20Support%2C%20I%20need%20help%20with%20a%20package." target="_blank" rel="noopener"><span aria-hidden="true">◉</span> WhatsApp Support</a> <a class="support-link" id="email-support" href="mailto:ebubemichael442@gmail.com?subject=TopSafeB%20Package%20Support"><span aria-hidden="true">✉</span> Email Support</a></section>
 
 </section>
 </main>
@@ -33,7 +33,7 @@
   event.preventDefault();button.disabled=true;result.hidden=true;status.textContent="Looking up shipment…";
   try{
    const code=input.value.trim().toUpperCase();
-   const supportLink=document.getElementById("email-support");if(supportLink){const subject="TopSafeB Package Support";const body="Hello TopSafeB Support,\n\nI need help with this shipment.\nTracking number: "+code+"\n\nPlease assist.";supportLink.href="mailto:ebubemichael442@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+   const supportLink=document.getElementById("email-support");const whatsappLink=document.getElementById("whatsapp-support");const supportMessage="Hello TopSafeB Support, I need help with this shipment. Tracking number: "+code+". Please assist.";if(supportLink){const subject="TopSafeB Package Support";const body="Hello TopSafeB Support,\n\nI need help with this shipment.\nTracking number: "+code+"\n\nPlease assist.";supportLink.href="mailto:ebubemichael442@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}if(whatsappLink){whatsappLink.href="https://wa.me/573000042237?text="+encodeURIComponent(supportMessage);}
    const {data,error}=await client.rpc("track_top_safeb_package",{p_tracking_number:code});
    if(error)throw error;
    if(!data){status.textContent="No shipment was found for that tracking number. Check the number and try again.";return;}
